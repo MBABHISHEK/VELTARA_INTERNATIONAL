@@ -1784,6 +1784,10 @@ function App() {
             src="/veltara-international-logo.png"
             alt="Veltara International"
           />
+          <span className="brand-name">
+            VELTARA
+            <span>INTERNATIONAL</span>
+          </span>
         </a>
         <button
           className="mobile-menu"
@@ -1809,6 +1813,10 @@ function App() {
               aria-label="Veltara International home"
             >
               <img src="/veltara-international-logo.png" alt="Veltara International" />
+              <span className="brand-name">
+                VELTARA
+                <span>INTERNATIONAL</span>
+              </span>
             </a>
             <button
               type="button"
