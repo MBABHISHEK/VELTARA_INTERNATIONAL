@@ -680,6 +680,151 @@ function HomeLogisticsSection() {
   );
 }
 
+function GlobalMarketsSection() {
+  const destinations = [
+    { name: "UAE (Dubai)", service: "Sea & Air Cargo" },
+    { name: "USA", service: "Sea & Air Cargo" },
+    { name: "Singapore", service: "Container Sea Freight" },
+    { name: "Malaysia", service: "Port Klang Delivery" },
+    { name: "Saudi Arabia", service: "Jeddah & Dammam Ports" },
+    { name: "Qatar", service: "Doha Air Cargo" },
+    { name: "Africa & Europe", service: "Wholesale Channels" },
+  ];
+
+  return (
+    <section className="global-markets">
+      <div className="global-markets-inner">
+        <div className="global-markets-copy">
+          <span className="global-markets-kicker">Export Routing</span>
+          <h2>Serving Global Markets</h2>
+          <span className="global-markets-divider" />
+          <p>
+            Veltara International coordinates export routing options for
+            agricultural products, helping buyers select suitable sea and air
+            cargo based on product, destination, and order requirements.
+          </p>
+          <div className="global-markets-destinations">
+            {destinations.map((destination) => (
+              <article
+                className="global-market-destination"
+                key={destination.name}
+              >
+                <strong>{destination.name}</strong>
+                <span>{destination.service}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div
+          className="global-markets-visual"
+          role="img"
+          aria-label="Illustration of export routes from India to global markets"
+        >
+          <svg
+            className="global-markets-routes"
+            viewBox="0 0 800 440"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="map-land-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#e6edf5" />
+                <stop offset="100%" stopColor="#dce6f0" />
+              </linearGradient>
+              <radialGradient id="map-ocean-fill" cx="50%" cy="45%" r="75%">
+                <stop offset="0%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor="#f4f8fc" />
+              </radialGradient>
+            </defs>
+            <rect className="map-ocean" x="0" y="0" width="800" height="440" rx="18" />
+            <g className="map-header">
+              <rect className="map-header-accent" x="29" y="18" width="3" height="24" rx="1.5" />
+              <text className="map-header-title" x="43" y="29">GLOBAL EXPORT NETWORK</text>
+              <text className="map-header-subtitle" x="43" y="43">Coordinated routes from India</text>
+              <g className="map-count-pill">
+                <rect x="650" y="17" width="118" height="27" rx="13.5" />
+                <circle cx="665" cy="30.5" r="3" />
+                <text x="710" y="34" textAnchor="middle">7 DESTINATIONS</text>
+              </g>
+            </g>
+            <g className="map-grid">
+              <path className="map-grid-line" d="M30 110H770M30 220H770M30 330H770" />
+              <path className="map-grid-line" d="M160 35V405M320 35V405M480 35V405M640 35V405" />
+            </g>
+            <g className="map-land">
+              <path d="M67 112 90 91 124 78 151 83 165 99 190 96 212 112 235 116 249 134 268 145 259 162 236 165 226 181 207 184 195 205 177 207 165 226 146 222 131 203 112 194 104 177 84 171 75 153 59 144Z" />
+              <path d="M234 236 253 238 272 255 280 277 273 296 264 318 258 342 244 367 231 389 222 369 224 347 213 325 214 301 202 279 209 259Z" />
+              <path d="M301 84 319 72 345 74 357 85 349 98 328 101 314 95Z" />
+              <path d="M366 151 387 139 407 144 421 157 415 168 396 169 381 164Z" />
+              <path d="M376 181 396 168 421 172 439 188 446 210 439 233 426 251 421 274 407 296 396 321 382 311 377 289 365 270 363 244 353 222 356 201Z" />
+              <path d="M417 147 437 128 463 121 485 125 504 117 531 122 555 116 579 129 606 126 629 141 656 139 683 152 710 151 731 168 722 185 697 188 680 201 657 197 642 212 615 207 599 221 580 216 568 233 546 226 531 213 510 212 495 197 472 195 457 182 438 178Z" />
+              <path d="M476 218 494 214 510 223 520 240 516 257 506 271 497 289 486 282 480 265 470 252 468 235Z" />
+              <path d="M535 273 551 276 563 288 569 306 583 316 593 337 587 356 574 349 566 332 550 321 543 301 532 287Z" />
+              <path d="M667 307 691 299 716 306 730 321 724 338 704 344 682 339 668 325Z" />
+              <path d="M619 230 628 225 635 231 631 240 623 239Z" />
+              <path d="M642 247 650 243 657 249 653 257 646 256Z" />
+            </g>
+            <g className="map-routes">
+              <path className="map-route-halo" d="M515 258 Q354 51 174 145M515 258 Q470 168 405 157M515 258 Q483 227 493 237M515 258 Q493 250 481 263M515 258 Q465 260 427 270M515 258 Q563 262 630 307" />
+              <path className="map-route" d="M515 258 Q354 51 174 145" />
+              <path className="map-route" d="M515 258 Q470 168 405 157" />
+              <path className="map-route" d="M515 258 Q483 227 493 237" />
+              <path className="map-route" d="M515 258 Q493 250 481 263" />
+              <path className="map-route" d="M515 258 Q465 260 427 270" />
+              <path className="map-route" d="M515 258 Q563 262 630 307" />
+            </g>
+            <g className="map-markers">
+              <circle className="map-source-pulse" cx="515" cy="258" r="17" />
+              <circle className="map-source-point" cx="515" cy="258" r="7" />
+              <circle className="map-point" cx="174" cy="145" r="5" />
+              <circle className="map-point" cx="405" cy="157" r="5" />
+              <circle className="map-point" cx="493" cy="237" r="4" />
+              <circle className="map-point" cx="481" cy="263" r="4" />
+              <circle className="map-point" cx="427" cy="270" r="4" />
+              <circle className="map-point" cx="630" cy="307" r="5" />
+            </g>
+            <g className="map-labels">
+              <g className="map-label">
+                <rect x="132" y="112" width="56" height="23" rx="11" />
+                <text x="160" y="127" textAnchor="middle">USA</text>
+              </g>
+              <g className="map-label map-origin-label">
+                <rect x="525" y="244" width="62" height="25" rx="12" />
+                <text x="556" y="260" textAnchor="middle">INDIA</text>
+              </g>
+              <g className="map-label">
+                <rect x="345" y="123" width="76" height="23" rx="11" />
+                <text x="383" y="138" textAnchor="middle">EUROPE</text>
+              </g>
+              <g className="map-label">
+                <rect x="501" y="217" width="57" height="22" rx="11" />
+                <text x="529" y="232" textAnchor="middle">QATAR</text>
+              </g>
+              <g className="map-label">
+                <rect x="432" y="235" width="45" height="22" rx="11" />
+                <text x="454" y="250" textAnchor="middle">UAE</text>
+              </g>
+              <g className="map-label">
+                <rect x="374" y="282" width="102" height="22" rx="11" />
+                <text x="425" y="297" textAnchor="middle">SAUDI ARABIA</text>
+              </g>
+              <g className="map-label">
+                <rect x="600" y="323" width="145" height="23" rx="11" />
+                <text x="672" y="338" textAnchor="middle">SINGAPORE · MALAYSIA</text>
+              </g>
+            </g>
+            <g className="map-legend">
+              <path d="M31 410H57" />
+              <text x="64" y="413">EXPORT ROUTE</text>
+              <circle cx="168" cy="409" r="4" />
+              <text x="178" y="413">ORIGIN: INDIA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const productSlug = (product) =>
   product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const productFromPath = () => {
@@ -2370,6 +2515,7 @@ function App() {
             ))}
           </div>
         </section>
+        <GlobalMarketsSection />
         </>
         )}
           </>
