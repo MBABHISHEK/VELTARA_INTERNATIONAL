@@ -680,6 +680,61 @@ function HomeLogisticsSection() {
   );
 }
 
+function QualityAuditSection() {
+  const audits = [
+    {
+      title: "Hygienic Packaging",
+      description:
+        "Vacuum retail boxes, laminated bags, and robust HDPE container liners help resist moisture, preserve raw aroma, and increase shelf life.",
+      icon: PackageCheck,
+    },
+    {
+      title: "Rigorous QC Audits",
+      description:
+        "Laboratory index tests assess moisture, chemical residue, and physical size parameters. Batches are cleared by SGS/Phyto.",
+      icon: ClipboardCheck,
+    },
+    {
+      title: "Pesticide Compliance",
+      description:
+        "Ethical farmer agreements supported by NGOs. Crops are grown using standard guidelines to avoid toxic pesticide traces.",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Cold Storage Track",
+      description:
+        "Temperature-controlled loading docks and modern insulated warehouses help keep tropical fruits and vegetables pristine.",
+      icon: Warehouse,
+    },
+  ];
+
+  return (
+    <section className="quality-audit" aria-labelledby="quality-audit-title">
+      <div className="quality-audit-heading">
+        <span>Zero Tolerance on Contamination</span>
+        <h2 id="quality-audit-title">Export Grade Quality Auditing</h2>
+        <i aria-hidden="true" />
+        <p>
+          Every single bag of rice, powder, and spice is inspected strictly
+          before loading to conform to international food quality benchmarks.
+        </p>
+      </div>
+      <div className="quality-audit-grid">
+        {audits.map(({ title, description, icon: Icon }, index) => (
+          <article className="quality-audit-card" key={title}>
+            <div className="quality-audit-card-top">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+            </div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function GlobalMarketsSection() {
   const destinations = [
     { name: "UAE (Dubai)", service: "Sea & Air Cargo" },
@@ -2425,6 +2480,7 @@ function App() {
         {!productsPage && (
         <>
         <HomeLogisticsSection />
+        <QualityAuditSection />
         <section className="sourcing-flow">
           <div className="sourcing-flow-heading">
             <span>How We Operate</span>
