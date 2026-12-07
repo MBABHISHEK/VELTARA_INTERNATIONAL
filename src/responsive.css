@@ -2196,8 +2196,8 @@ footer {
   padding: 72px 24px 82px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 18%, rgb(229 184 44 / 6%), transparent 18%),
-    linear-gradient(135deg, #061b3d 0%, #0b3a51 100%);
+    radial-gradient(circle at 50% 18%, rgb(229 184 44 / 8%), transparent 20%),
+    linear-gradient(135deg, #061b3d 0%, #0b2f6b 52%, #061b3d 100%);
   color: #fff;
 }
 
@@ -2236,8 +2236,8 @@ footer {
 
 .sourcing-flow-grid {
   position: relative;
-  width: min(760px, 100%);
-  min-height: 760px;
+  width: min(1040px, 100%);
+  min-height: 1900px;
   margin: 0 auto;
 }
 
@@ -2268,19 +2268,19 @@ footer {
 .sourcing-step {
   position: absolute;
   z-index: 2;
-  width: 310px;
+  width: 420px;
   min-height: 88px;
   opacity: 0;
   animation: sourcing-step-enter 700ms ease forwards;
 }
 
 .sourcing-step:nth-of-type(1) { top: 10px; left: 0; }
-.sourcing-step:nth-of-type(2) { top: 115px; right: 0; }
-.sourcing-step:nth-of-type(3) { top: 220px; left: 0; }
-.sourcing-step:nth-of-type(4) { top: 325px; right: 0; }
-.sourcing-step:nth-of-type(5) { top: 430px; left: 0; }
-.sourcing-step:nth-of-type(6) { top: 535px; right: 0; }
-.sourcing-step:nth-of-type(7) { top: 640px; left: 0; }
+.sourcing-step:nth-of-type(2) { top: 280px; right: 0; }
+.sourcing-step:nth-of-type(3) { top: 550px; left: 0; }
+.sourcing-step:nth-of-type(4) { top: 820px; right: 0; }
+.sourcing-step:nth-of-type(5) { top: 1090px; left: 0; }
+.sourcing-step:nth-of-type(6) { top: 1360px; right: 0; }
+.sourcing-step:nth-of-type(7) { top: 1630px; left: 0; }
 
 .sourcing-step:nth-of-type(1) { animation-delay: 100ms; }
 .sourcing-step:nth-of-type(2) { animation-delay: 300ms; }
@@ -2291,11 +2291,11 @@ footer {
 .sourcing-step:nth-of-type(7) { animation-delay: 1300ms; }
 
 .sourcing-step-card {
-  width: 230px;
+  width: 340px;
   overflow: hidden;
-  border: 1px solid rgb(229 184 44 / 16%);
+  border: 1px solid rgb(229 184 44 / 22%);
   border-radius: 8px;
-  background: rgb(5 42 47 / 92%);
+  background: rgb(8 73 43 / 94%);
   box-shadow: 0 14px 28px rgb(0 0 0 / 16%);
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
 }
@@ -2313,13 +2313,33 @@ footer {
 .sourcing-step-card img {
   display: block;
   width: 100%;
-  height: 72px;
+  height: 140px;
   object-fit: cover;
-  filter: saturate(0.75) contrast(0.95);
+  filter: saturate(0.9) contrast(0.98);
+}
+
+.sourcing-step-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.sourcing-step-image-button img {
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.sourcing-step-image-button:hover img,
+.sourcing-step-image-button:focus-visible img {
+  filter: saturate(1.05) contrast(1.02);
+  transform: scale(1.04);
 }
 
 .sourcing-step-card > div {
-  padding: 9px 11px 11px;
+  padding: 16px 18px 18px;
 }
 
 .sourcing-step-card h3 {
@@ -2329,7 +2349,7 @@ footer {
   margin: 0 0 4px;
   color: #fff;
   font-family: "Playfair Display", serif;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .sourcing-step-card h3 span {
@@ -2340,17 +2360,17 @@ footer {
 
 .sourcing-step-card p {
   margin: 0;
-  color: #bfd0cc;
-  font-size: 8.5px;
+  color: #d7e5da;
+  font-size: 12px;
   line-height: 1.5;
 }
 
 .sourcing-step-icon {
   position: absolute;
   z-index: 3;
-  top: 28px;
-  width: 50px;
-  height: 50px;
+  top: 22px;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
   border: 2px solid #c9a32a;
@@ -2358,6 +2378,7 @@ footer {
   background: #087b72;
   color: #fff;
   box-shadow: 0 0 0 8px rgb(229 184 44 / 8%);
+  animation: sourcing-circle-breathe 2.8s ease-in-out infinite;
 }
 
 .sourcing-step-icon::after {
@@ -2378,8 +2399,8 @@ footer {
 }
 
 .sourcing-step-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
 }
 
 @media (max-width: 850px) {
@@ -2389,7 +2410,7 @@ footer {
 
   .sourcing-flow-grid {
     width: 100%;
-    min-height: 760px;
+    min-height: 1900px;
   }
 
   .sourcing-flow-line {
@@ -2425,7 +2446,7 @@ footer {
 
 @media (max-width: 520px) {
   .sourcing-flow-grid {
-    min-height: 735px;
+    min-height: 1900px;
   }
 
   .sourcing-step {
@@ -2433,15 +2454,15 @@ footer {
   }
 
   .sourcing-step-card img {
-    height: 58px;
+    height: 78px;
   }
 
   .sourcing-step-card h3 {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .sourcing-step-card p {
-    font-size: 7.5px;
+    font-size: 9px;
   }
 
   .sourcing-step-icon {
@@ -2481,9 +2502,21 @@ footer {
   }
 }
 
+@keyframes sourcing-circle-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgb(229 184 44 / 10%);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 12px rgb(229 184 44 / 18%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sourcing-step,
   .sourcing-flow-line::after,
+  .sourcing-step-icon,
   .sourcing-step-icon::after {
     animation: none;
   }
@@ -2605,8 +2638,8 @@ footer {
 
 .sourcing-flow {
   background:
-    radial-gradient(circle at 50% 18%, rgb(229 184 44 / 10%), transparent 20%),
-    linear-gradient(135deg, #061b3d 0%, #0b2f6b 100%);
+    radial-gradient(circle at 50% 18%, rgb(229 184 44 / 9%), transparent 22%),
+    linear-gradient(135deg, #061b3d 0%, #0b2f6b 52%, #061b3d 100%);
 }
 
 .sourcing-flow-heading > span {
@@ -2628,6 +2661,74 @@ footer {
   background: #0b2f6b;
   color: #e5b82c;
   box-shadow: 0 0 0 8px rgb(229 184 44 / 10%);
+}
+
+.sourcing-image-modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(3 14 35 / 88%);
+  backdrop-filter: blur(5px);
+}
+
+.sourcing-image-dialog {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: calc(100vh - 48px);
+  padding: 14px;
+  border: 1px solid rgb(229 184 44 / 48%);
+  border-radius: 14px;
+  background: #061b3d;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.sourcing-image-dialog > img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 112px);
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.sourcing-image-dialog > p {
+  margin: 11px 48px 0 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sourcing-image-close {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(6 27 61 / 84%);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .sourcing-image-modal {
+    padding: 14px;
+  }
+
+  .sourcing-image-dialog {
+    padding: 10px;
+  }
+
+  .sourcing-image-close {
+    top: 16px;
+    right: 16px;
+  }
 }
 
 .sourcing-step-icon::after {
@@ -3936,5 +4037,208 @@ footer {
 @media (max-width: 380px) {
   .brand-name {
     font-size: 16px;
+  }
+}
+
+.home-logistics {
+  position: relative;
+  overflow: hidden;
+  padding: 68px 24px 76px;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(229 184 44 / 10%), transparent 32%),
+    linear-gradient(145deg, #061b3d 0%, #0b2f6b 54%, #061b3d 100%);
+  color: #fff;
+}
+
+.home-logistics-heading {
+  max-width: 700px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.home-logistics-heading > span {
+  display: inline-flex;
+  padding: 7px 14px;
+  border: 1px solid rgb(229 184 44 / 35%);
+  border-radius: 22px;
+  background: rgb(6 27 61 / 28%);
+  color: #f0c84b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.home-logistics-heading h2 {
+  margin: 16px 0 12px;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+.home-logistics-heading p {
+  max-width: 630px;
+  margin: 0 auto;
+  color: #e0e9e1;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.home-logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.home-logistics-card {
+  position: relative;
+  min-height: 152px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: hidden;
+  padding: 22px 20px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 10%);
+  backdrop-filter: blur(5px);
+  transition:
+    transform 260ms ease,
+    background 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.home-logistics-card::after {
+  position: absolute;
+  top: -45px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgb(229 184 44 / 7%);
+  content: "";
+  pointer-events: none;
+  transition: transform 300ms ease, background 300ms ease;
+}
+
+.home-logistics-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-logistics-card:hover {
+  transform: translateY(-8px);
+  border-color: rgb(229 184 44 / 55%);
+  background: rgb(255 255 255 / 13%);
+  box-shadow:
+    0 22px 44px rgb(0 0 0 / 24%),
+    0 0 0 1px rgb(229 184 44 / 12%);
+}
+
+.home-logistics-card:hover::after {
+  transform: scale(1.35);
+  background: rgb(229 184 44 / 12%);
+}
+
+.home-logistics-card:nth-child(1),
+.home-logistics-card:nth-child(4),
+.home-logistics-card:nth-child(5) {
+  grid-column: span 2;
+}
+
+.home-logistics-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(229 184 44 / 30%);
+  border-radius: 12px;
+  background: rgb(229 184 44 / 10%);
+  color: #f0c84b;
+  transition:
+    transform 260ms ease,
+    background 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.home-logistics-card:hover .home-logistics-icon {
+  transform: rotate(-6deg) scale(1.08);
+  background: rgb(11 47 107 / 72%);
+  box-shadow: 0 0 22px rgb(229 184 44 / 18%);
+}
+
+.home-logistics-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-logistics-card h3 {
+  margin: 2px 0 8px;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+}
+
+.home-logistics-card p {
+  margin: 0;
+  color: #dce7df;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+@media (max-width: 850px) {
+  .home-logistics {
+    padding: 56px 20px 62px;
+  }
+
+  .home-logistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-logistics {
+    padding: 46px 16px 52px;
+  }
+
+  .home-logistics-heading {
+    margin-bottom: 28px;
+  }
+
+  .home-logistics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-logistics-card:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .home-logistics-card {
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .home-logistics-card h3 {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-logistics-card,
+  .home-logistics-card::after,
+  .home-logistics-icon {
+    transition: none;
+  }
+
+  .home-logistics-card:hover,
+  .home-logistics-card:hover .home-logistics-icon {
+    transform: none;
   }
 }

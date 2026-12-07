@@ -21,6 +21,7 @@ import {
   ClipboardCheck,
   Factory,
   Package,
+  Plane,
   Ship,
   Truck,
   Warehouse,
@@ -607,6 +608,73 @@ function HomeCategoryShowcase({ onSelectCategory }) {
             </a>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+function HomeLogisticsSection() {
+  const solutions = [
+    {
+      title: "Ship Cargo Export",
+      description:
+        "FCL and LCL shipping in multi-wall custom packaging. Strong seaport ties ensure reliable container booking and route optimization for mass volume deliveries.",
+      icon: <Ship />,
+    },
+    {
+      title: "Air Cargo Export",
+      description:
+        "Express custom cold-chain air courier routing for highly seasonal fruits and tender vegetables.",
+      icon: <Plane />,
+    },
+    {
+      title: "Export Documentation",
+      description:
+        "Complete handling of APEDA, SGS/Geochem checks, phytosanitary certifications, and bank drafts.",
+      icon: <ClipboardCheck />,
+    },
+    {
+      title: "Bulk Container Supply",
+      description:
+        "High-capacity bulk shipments of grains, pulses, and onions with optimized weight structures in dry and ventilated containers engineered for international transit.",
+      icon: <Warehouse />,
+    },
+    {
+      title: "Premium Custom Packaging",
+      description:
+        "Flexible private label design options, high-vacuum retail boxes, moisture-barrier packs, and BOPP/jute bulk bags featuring gold accents and bespoke branding.",
+      icon: <PackageCheck />,
+    },
+    {
+      title: "Global Trade Support",
+      description:
+        "Dedicated multilingual communication desk supporting overseas importers with pricing index charts and letter-of-credit coordination.",
+      icon: <Globe2 />,
+    },
+  ];
+
+  return (
+    <section className="home-logistics">
+      <div className="home-logistics-heading">
+        <span>Global Logistics Solutions</span>
+        <h2>International Export Solutions</h2>
+        <p>
+          Reliable sea cargo and temperature-controlled air cargo logistics
+          support for global agricultural exports. We coordinate shipments to
+          help your commodities arrive safely, efficiently, and in line with
+          applicable destination requirements.
+        </p>
+      </div>
+      <div className="home-logistics-grid">
+        {solutions.map((solution) => (
+          <article className="home-logistics-card" key={solution.title}>
+            <span className="home-logistics-icon">{solution.icon}</span>
+            <div>
+              <h3>{solution.title}</h3>
+              <p>{solution.description}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -1588,6 +1656,8 @@ function App() {
     () => /^\/products\/?$/.test(window.location.pathname),
   );
   const [contactProduct, setContactProduct] = useState(productFromContactQuery);
+  const [selectedFlowImage, setSelectedFlowImage] = useState(null);
+  const closeFlowImageButton = useRef(null);
 
   function openProducts(selectedCategory = "All Categories") {
     const url =
@@ -1696,6 +1766,28 @@ function App() {
       document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!selectedFlowImage) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousActiveElement = document.activeElement;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedFlowImage(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+    closeFlowImageButton.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previousActiveElement instanceof HTMLElement) {
+        previousActiveElement.focus();
+      }
+    };
+  }, [selectedFlowImage]);
 
   useEffect(() => {
     document.title = aboutPage
@@ -2186,6 +2278,8 @@ function App() {
         )}
 
         {!productsPage && (
+        <>
+        <HomeLogisticsSection />
         <section className="sourcing-flow">
           <div className="sourcing-flow-heading">
             <span>How We Operate</span>
@@ -2253,7 +2347,19 @@ function App() {
                 key={step.title}
               >
                 <div className="sourcing-step-card">
-                  <img src={step.image} alt="" />
+                  <button
+                    className="sourcing-step-image-button"
+                    type="button"
+                    aria-label={`Enlarge ${step.title} image`}
+                    onClick={() =>
+                      setSelectedFlowImage({
+                        src: step.image,
+                        title: step.title,
+                      })
+                    }
+                  >
+                    <img src={step.image} alt="" />
+                  </button>
                   <div>
                     <h3><span>{String(index + 1).padStart(2, "0")}</span>{step.title}</h3>
                     <p>{step.text}</p>
@@ -2264,10 +2370,38 @@ function App() {
             ))}
           </div>
         </section>
+        </>
         )}
           </>
         )}
       </main>
+
+      {selectedFlowImage && (
+        <div
+          className="sourcing-image-modal"
+          onClick={() => setSelectedFlowImage(null)}
+        >
+          <section
+            className="sourcing-image-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedFlowImage.title} image preview`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              ref={closeFlowImageButton}
+              className="sourcing-image-close"
+              type="button"
+              aria-label="Close image preview"
+              onClick={() => setSelectedFlowImage(null)}
+            >
+              <X size={20} />
+            </button>
+            <img src={selectedFlowImage.src} alt={selectedFlowImage.title} />
+            <p>{selectedFlowImage.title}</p>
+          </section>
+        </div>
+      )}
 
       <footer id="contact">
         <div className="footer-main">
