@@ -28,14 +28,6 @@ import {
 import "./styles.css";
 import "./responsive.css";
 
-const categories = [
-  "All Categories",
-  "Rice & Flours",
-  "Whole Spices",
-  "Natural Sweeteners",
-  "Fresh Vegetables",
-  "Fresh Fruits",
-];
 const products = [
   {
     name: "Green Cardamom",
@@ -496,6 +488,31 @@ const products = [
     desc: "Refined wheat flour (maida) sourced from Uttar Pradesh and Madhya Pradesh for bakery and confectionery applications.",
   },
 ];
+const productCategories = [
+  "Rice & Flours",
+  "Whole Spices",
+  "Natural Sweeteners",
+  "Fresh Fruits",
+].filter((category) =>
+  products.some((product) => product.category === category),
+);
+const categories = ["All Categories", ...productCategories];
+const categoryDescriptions = {
+  "Rice & Flours": "Premium grains | Quality flours",
+  "Whole Spices": "Aromatic | Carefully sourced",
+  "Natural Sweeteners": "Traditional sweetness | Order-led supply",
+  "Fresh Fruits": "Fresh produce | Customised supply",
+};
+
+const categoryFromLocation = () => {
+  const requestedCategory = new URLSearchParams(window.location.search).get(
+    "category",
+  );
+  return categories.includes(requestedCategory)
+    ? requestedCategory
+    : "All Categories";
+};
+
 function ProductImageCredit({ credit }) {
   if (!credit) return null;
 
@@ -510,6 +527,88 @@ function ProductImageCredit({ credit }) {
         {credit.license}
       </a>
     </small>
+  );
+}
+
+function HomeCategoryShowcase({ onSelectCategory }) {
+  return (
+    <section className="home-categories">
+      <div className="home-categories-heading">
+        <div>
+          <span className="eyebrow">Explore Our Range</span>
+          <h2>Product Categories</h2>
+          <p>Browse our sourcing categories and find the right products for your needs.</p>
+        </div>
+        <a
+          href="/products"
+          className="home-categories-all"
+          onClick={(event) => {
+            if (
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            ) {
+              return;
+            }
+            event.preventDefault();
+            onSelectCategory("All Categories");
+          }}
+        >
+          View All Products <ArrowRight size={16} />
+        </a>
+      </div>
+      <div className="home-category-grid">
+        {productCategories.map((category, index) => {
+          const representativeProduct = products.find(
+            (product) => product.category === category,
+          );
+          const href = `/products?category=${encodeURIComponent(category)}`;
+
+          return (
+            <a
+              className="home-category-card"
+              href={href}
+              key={category}
+              onClick={(event) => {
+                if (
+                  event.button !== 0 ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                ) {
+                  return;
+                }
+                event.preventDefault();
+                onSelectCategory(category);
+              }}
+            >
+              <img
+                src={representativeProduct.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <ProductImageCredit credit={representativeProduct.imageCredit} />
+              <div className="home-category-overlay">
+                <span className="home-category-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{category}</h3>
+                  <p>{categoryDescriptions[category]}</p>
+                </div>
+                <span className="home-category-link">
+                  Explore Category <ArrowRight size={15} />
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -1189,7 +1288,7 @@ function AboutUsPage() {
             specifications, and coordinated export support.
           </p>
           <div className="about-hero-actions">
-            <a className="about-action-primary" href="/#products">
+            <a className="about-action-primary" href="/products">
               Explore our products <ArrowRight size={16} />
             </a>
             <a className="about-action-secondary" href="/contact">
@@ -1467,7 +1566,7 @@ function AboutUsPage() {
 }
 
 function App() {
-  const [category, setCategory] = useState("All Categories");
+  const [category, setCategory] = useState(categoryFromLocation);
   const [mode, setMode] = useState("Export");
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1485,7 +1584,36 @@ function App() {
   const [exportPage, setExportPage] = useState(
     () => window.location.pathname === "/export",
   );
+  const [productsPage, setProductsPage] = useState(
+    () => /^\/products\/?$/.test(window.location.pathname),
+  );
   const [contactProduct, setContactProduct] = useState(productFromContactQuery);
+
+  function openProducts(selectedCategory = "All Categories") {
+    const url =
+      selectedCategory === "All Categories"
+        ? "/products"
+        : `/products?category=${encodeURIComponent(selectedCategory)}`;
+    window.history.pushState({ products: true }, "", url);
+    setCategory(selectedCategory);
+    setProductsPage(true);
+    setSelectedProduct(null);
+    setAboutPage(false);
+    setContactPage(false);
+    setExportPage(false);
+    setMenuOpen(false);
+    setProductsMenuOpen(false);
+    window.scrollTo({ top: 0 });
+  }
+
+  function selectCategory(selectedCategory) {
+    const url =
+      selectedCategory === "All Categories"
+        ? "/products"
+        : `/products?category=${encodeURIComponent(selectedCategory)}`;
+    window.history.replaceState(window.history.state, "", url);
+    setCategory(selectedCategory);
+  }
 
   function openProductDetails(product) {
     window.history.pushState(
@@ -1497,6 +1625,7 @@ function App() {
     setAboutPage(false);
     setContactPage(false);
     setExportPage(false);
+    setProductsPage(false);
     setProductsMenuOpen(false);
     window.scrollTo({ top: 0 });
   }
@@ -1510,6 +1639,7 @@ function App() {
     setAboutPage(false);
     setContactPage(true);
     setExportPage(false);
+    setProductsPage(false);
     setContactProduct(product || null);
     setMenuOpen(false);
     setProductsMenuOpen(false);
@@ -1517,14 +1647,21 @@ function App() {
   }
 
   function closeProductDetails() {
-    window.history.replaceState({}, "", "/#products");
     setSelectedProduct(null);
     setAboutPage(false);
     setContactPage(false);
     setExportPage(false);
+    setProductsPage(true);
     setContactProduct(null);
+    window.history.replaceState(
+      { products: true },
+      "",
+      category === "All Categories"
+        ? "/products"
+        : `/products?category=${encodeURIComponent(category)}`,
+    );
     window.requestAnimationFrame(() => {
-      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
@@ -1534,6 +1671,8 @@ function App() {
       setAboutPage(window.location.pathname === "/about");
       setContactPage(window.location.pathname === "/contact");
       setExportPage(window.location.pathname === "/export");
+      setProductsPage(/^\/products\/?$/.test(window.location.pathname));
+      setCategory(categoryFromLocation());
       setContactProduct(productFromContactQuery());
     };
     window.addEventListener("popstate", handlePopState);
@@ -1567,8 +1706,10 @@ function App() {
         ? "Indian Spice Exports | Veltara International"
         : selectedProduct
         ? `${selectedProduct.name} | Veltara International`
+        : productsPage
+          ? "Products | Veltara International"
         : "Veltara International | Indian Agricultural Exporter";
-  }, [aboutPage, contactPage, exportPage, selectedProduct]);
+  }, [aboutPage, contactPage, exportPage, productsPage, selectedProduct]);
 
   useEffect(() => {
     if (selectedProduct) window.scrollTo({ top: 0 });
@@ -1599,7 +1740,7 @@ function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [selectedProduct, aboutPage, contactPage, exportPage]);
+  }, [selectedProduct, aboutPage, contactPage, exportPage, productsPage]);
 
   const visibleProducts = useMemo(
     () =>
@@ -1682,7 +1823,11 @@ function App() {
           <a
             href="/#home"
             className={
-              !aboutPage && !contactPage && !exportPage && !selectedProduct
+              !aboutPage &&
+              !contactPage &&
+              !exportPage &&
+              !productsPage &&
+              !selectedProduct
                 ? "active"
                 : ""
             }
@@ -1707,16 +1852,10 @@ function App() {
               Products <ChevronDown size={14} />
             </button>
             <div className="nav-products-dropdown">
-              {[
-                "Rice & Flours",
-                "Whole Spices",
-                "Natural Sweeteners",
-                "Fresh Vegetables",
-                "Fresh Fruits",
-              ].map((categoryName) => (
+              {productCategories.map((categoryName) => (
                 <a
                   key={categoryName}
-                  href="/#products"
+                  href={`/products?category=${encodeURIComponent(categoryName)}`}
                   onClick={(event) => {
                     if (
                       event.button !== 0 ||
@@ -1728,14 +1867,7 @@ function App() {
                       return;
                     }
                     event.preventDefault();
-                    setCategory(categoryName);
-                    setMenuOpen(false);
-                    setProductsMenuOpen(false);
-                    window.requestAnimationFrame(() => {
-                      document
-                        .getElementById("products")
-                        ?.scrollIntoView({ behavior: "smooth" });
-                    });
+                    openProducts(categoryName);
                   }}
                 >
                   {categoryName}
@@ -1743,10 +1875,10 @@ function App() {
               ))}
               <a
                 className="nav-products-all"
-                href="/#products"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setProductsMenuOpen(false);
+                href="/products"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openProducts("All Categories");
                 }}
               >
                 View All Products
@@ -1867,14 +1999,19 @@ function App() {
           />
           <div className="hero-shade"></div>
           <div className="hero-content">
-            <span className="eyebrow">Our Range</span>
-            <h1>Your Sourcing Partner for Indian Agriculture</h1>
+            <span className="eyebrow">
+              {productsPage ? "Product Catalogue" : "Our Range"}
+            </span>
+            <h1>
+              {productsPage
+                ? "Explore Our Indian Agricultural Products"
+                : "Your Sourcing Partner for Indian Agriculture"}
+            </h1>
             <div className="gold-line"></div>
             <p>
-              Connecting international buyers with India's diverse agricultural
-              and food-product supply chain through
-              <br className="desktop-break" /> reliable sourcing and coordinated
-              export execution.
+              {productsPage
+                ? "Browse available categories and products. Specifications and availability are confirmed for each order."
+                : "Connecting international buyers with India's diverse agricultural and food-product supply chain through reliable sourcing and coordinated export execution."}
             </p>
           </div>
           <button
@@ -1900,6 +2037,8 @@ function App() {
           </div>
         </section>
 
+        {productsPage ? (
+          <>
         <section className="catalog-controls" id="products">
           <div className="control-inner">
             <div className="filter-label">
@@ -1930,7 +2069,7 @@ function App() {
                 <button
                   key={item}
                   className={category === item ? "selected" : ""}
-                  onClick={() => setCategory(item)}
+                  onClick={() => selectCategory(item)}
                 >
                   {item}
                 </button>
@@ -2025,7 +2164,7 @@ function App() {
               <button
                 onClick={() => {
                   setQuery("");
-                  setCategory("All Categories");
+                  selectCategory("All Categories");
                 }}
               >
                 Clear filters
@@ -2033,7 +2172,12 @@ function App() {
             </div>
           )}
         </section>
+          </>
+        ) : (
+          <HomeCategoryShowcase onSelectCategory={openProducts} />
+        )}
 
+        {!productsPage && (
         <section className="sourcing-flow">
           <div className="sourcing-flow-heading">
             <span>How We Operate</span>
@@ -2112,6 +2256,7 @@ function App() {
             ))}
           </div>
         </section>
+        )}
           </>
         )}
       </main>
@@ -2157,7 +2302,7 @@ function App() {
             <h3>Quick Links</h3>
             <a href="/#home"><ArrowRight size={12} /> Home</a>
             <a href="/about"><ArrowRight size={12} /> About Us</a>
-            <a href="/#products"><ArrowRight size={12} /> Products</a>
+            <a href="/products"><ArrowRight size={12} /> Products</a>
             <a href="/export"><ArrowRight size={12} /> Export</a>
             <a href="/contact"><ArrowRight size={12} /> Contact Us</a>
           </div>
@@ -2185,7 +2330,7 @@ function App() {
                 {product.name}
               </a>
             ))}
-            <a className="footer-view-all" href="/#products">
+            <a className="footer-view-all" href="/products">
               View All Products ({products.length}) <ArrowRight size={12} />
             </a>
           </div>
